@@ -43,7 +43,7 @@ function Viewer({ picture, result, overlay, onFile, imgRef, onReady, onBroken })
 }
 
 function Result({ state, result, picture, overlay, setOverlay }) {
-  if (state === "working") return <p className="verdict">Checking the X-ray…</p>;
+  if (state === "working") return <><p className="verdict">Checking the X-ray…</p><p className="small">The first one can take a few seconds.</p></>;
   if (PROBLEMS[state]) return <p className="problem">{PROBLEMS[state]}</p>;
   if (!result) return null;
   const found = result.score >= cut;

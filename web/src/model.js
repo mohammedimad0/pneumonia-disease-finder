@@ -1,6 +1,6 @@
 import "@tensorflow/tfjs-backend-webgl";
 import "@tensorflow/tfjs-backend-cpu";
-import { ready, setBackend, tensor, tidy } from "@tensorflow/tfjs-core";
+import { backend, env, ready, setBackend, tensor, tidy, zeros } from "@tensorflow/tfjs-core";
 import { loadGraphModel } from "@tensorflow/tfjs-converter";
 
 const SIZE = 224;
@@ -10,9 +10,24 @@ export function loadModel() {
   loading ??= (async () => {
     if (!(await setBackend("webgl").catch(() => false))) await setBackend("cpu");
     await ready();
-    return loadGraphModel("./model/model.json");
+    const model = await loadGraphModel("./model/model.json");
+    await prepare(model);
+    return model;
   })().catch((e) => { loading = null; throw e; });   // allow another try after a network failure
   return loading;
+}
+
+/** Compile the graphics card programs in the background. Done during the first X-ray, it froze a Windows PC for 10 seconds. */
+async function prepare(model) {
+  if (!backend().checkCompileCompletionAsync) return;    // the cpu backend has nothing to compile
+  env().set("ENGINE_COMPILE_ONLY", true);
+  try {
+    tidy(() => { model.execute(zeros([1, SIZE, SIZE, 1])); });
+    await backend().checkCompileCompletionAsync();
+    backend().getUniformLocations();
+  } finally {
+    env().set("ENGINE_COMPILE_ONLY", false);
+  }
 }
 
 /** Resize one axis the way Pillow's BILINEAR does. Training used Pillow, and a browser's own scaling changed some answers. */
