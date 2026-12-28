@@ -1,0 +1,22 @@
+[
+  {
+    "file": "xray-1.webp",
+    "label": "pneumonia",
+    "score": 1.0
+  },
+  {
+    "file": "xray-2.webp",
+    "label": "healthy",
+    "score": 0.0
+  },
+  {
+    "file": "xray-3.webp",
+    "label": "pneumonia",
+    "score": 1.0
+  },
+  {
+    "file": "xray-4.webp",
+    "label": "healthy",
+    "score": 0.0
+  }
+]
