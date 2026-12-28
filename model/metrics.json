@@ -1,0 +1,37 @@
+{
+  "train_images": 4034,
+  "threshold": 0.5493,
+  "validation": {
+    "images": 898,
+    "auc": 0.9921,
+    "accuracy": 0.9599,
+    "sensitivity": 0.9548,
+    "specificity": 0.9744,
+    "true_pneumonia": 634,
+    "missed_pneumonia": 30,
+    "true_normal": 228,
+    "false_alarm": 6
+  },
+  "test": {
+    "images": 892,
+    "auc": 0.9948,
+    "accuracy": 0.9652,
+    "sensitivity": 0.9652,
+    "specificity": 0.9655,
+    "true_pneumonia": 637,
+    "missed_pneumonia": 23,
+    "true_normal": 224,
+    "false_alarm": 8
+  },
+  "website_test": {
+    "images": 892,
+    "auc": 0.9948,
+    "accuracy": 0.9641,
+    "sensitivity": 0.9636,
+    "specificity": 0.9655,
+    "true_pneumonia": 636,
+    "missed_pneumonia": 24,
+    "true_normal": 224,
+    "false_alarm": 8
+  }
+}
